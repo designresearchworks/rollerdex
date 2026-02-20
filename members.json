@@ -1,0 +1,443 @@
+{
+  "members": [
+    {
+      "id": "joseph-lindley",
+      "name": "Dr Joseph Lindley",
+      "role": "Senior Research Fellow",
+      "department": "School of Arts",
+      "email": "j.lindley@lancaster.ac.uk",
+      "themes": [
+        "Creativity"
+      ],
+      "narrative": "Dr Joseph Lindley is a Senior Research Fellow in the School of Arts and leads the Creativity theme at DSAIL. His practice-based design research explores AI through multiple lenses. He runs Design Research Works, a project demonstrating the value of design research, and has created Shadowplay, an interactive installation using real-time AI image generation to create engaging and educational experiences. Shadowplay is built on PromptTank, a custom interface embodying his concept of PromptCraft. He is also a member of RAIL (Responsible AI Licensing), which uses software licensing to promote responsible AI adoption, and runs a project introducing primary school children to AI.\n\nJoseph is interested in how institutions adapt to generative AI and co-authored the School of Arts whitepaper on AI and Design Pedagogy. He joined DSAIL to make connections and participate in interdisciplinary funding applications where his expertise in practice-based design research and AI is relevant.",
+      "last_updated": "2026-01-31"
+    },
+    {
+      "id": "amira-hassan",
+      "name": "Dr Amira Hassan",
+      "role": "Lecturer",
+      "department": "School of Computing and Communications",
+      "email": "a.hassan@lancaster.ac.uk",
+      "themes": [
+        "Foundations"
+      ],
+      "narrative": "Dr Amira Hassan is a Lecturer in the School of Computing and Communications working on probabilistic machine learning and uncertainty quantification. She is particularly interested in making ML models more interpretable and reliable in high-stakes settings. She leads a small research group focused on Bayesian deep learning and has recently secured an EPSRC New Investigator Award.\n\nAmira joined DSAIL to find collaborators in application domains\u2014she's keen to work with people who have real-world problems where uncertainty matters, particularly in health or environmental monitoring. She's happy to advise colleagues on ML methodology and is looking to co-supervise PhD students with researchers from other disciplines.",
+      "last_updated": "2026-01-20"
+    },
+    {
+      "id": "marcus-okonkwo",
+      "name": "Prof Marcus Okonkwo",
+      "role": "Professor",
+      "department": "Lancaster Medical School",
+      "email": "m.okonkwo@lancaster.ac.uk",
+      "themes": [
+        "Health"
+      ],
+      "narrative": "Prof Marcus Okonkwo is a Professor in the Lancaster Medical School specialising in digital health and clinical informatics. He has led multiple large-scale projects deploying AI systems in NHS trusts, focusing on early warning systems for patient deterioration and predictive models for hospital resource allocation.\n\nMarcus brings extensive NHS connections and experience navigating healthcare data governance. He joined DSAIL to connect with computer scientists and statisticians who can help push the technical boundaries of his clinical AI work. He's also interested in the ethical dimensions of healthcare AI and would welcome collaborations with researchers in the Integrity theme.",
+      "last_updated": "2026-01-18"
+    },
+    {
+      "id": "elena-varga",
+      "name": "Dr Elena Varga",
+      "role": "Research Associate",
+      "department": "Lancaster Environment Centre",
+      "email": "e.varga@lancaster.ac.uk",
+      "themes": [
+        "Environment"
+      ],
+      "narrative": "Dr Elena Varga is a Research Associate in the Lancaster Environment Centre working on machine learning for climate modelling. Her current project uses neural networks to downscale global climate projections to regional levels, improving predictions for local flood risk and agricultural planning.\n\nElena is looking for collaborators who work on uncertainty quantification\u2014she wants her models to better communicate confidence levels to policymakers. She's also interested in how to make climate AI tools accessible to non-technical users and would value connections to people working on visualisation or public engagement.",
+      "last_updated": "2026-01-22"
+    },
+    {
+      "id": "david-chen",
+      "name": "Dr David Chen",
+      "role": "Senior Lecturer",
+      "department": "School of Computing and Communications",
+      "email": "d.chen@lancaster.ac.uk",
+      "themes": [
+        "Integrity"
+      ],
+      "narrative": "Dr David Chen is a Senior Lecturer in the School of Computing and Communications researching algorithmic fairness and accountability. He develops methods for auditing AI systems used in public sector decision-making, with a focus on benefits allocation and predictive policing.\n\nDavid has strong connections with civil society organisations and local government. He joined DSAIL to find collaborators with domain expertise in areas where algorithmic systems are deployed\u2014particularly health and environment. He's happy to advise on ethics applications and is interested in supervising PhD students working on AI governance.",
+      "last_updated": "2026-01-15"
+    },
+    {
+      "id": "sarah-mitchell",
+      "name": "Sarah Mitchell",
+      "role": "PhD Student",
+      "department": "School of Arts",
+      "email": "s.mitchell@lancaster.ac.uk",
+      "themes": [
+        "Creativity"
+      ],
+      "narrative": "Sarah Mitchell is a PhD student in the School of Arts investigating how artists are using generative AI tools in their creative practice. Her research combines interviews with practitioners and her own experimental art-making using diffusion models and large language models.\n\nSarah is interested in questions of authorship and ownership in AI-generated art. She joined DSAIL hoping to connect with researchers working on the legal and ethical dimensions of generative AI, as well as technical people who can help her understand the models she's working with more deeply.",
+      "last_updated": "2026-01-25"
+    },
+    {
+      "id": "robert-ainsworth",
+      "name": "Prof Robert Ainsworth",
+      "role": "Professor",
+      "department": "Department of Mathematics and Statistics",
+      "email": "r.ainsworth@lancaster.ac.uk",
+      "themes": [
+        "Foundations"
+      ],
+      "narrative": "Prof Robert Ainsworth is a Professor of Statistics specialising in spatial statistics and Gaussian processes. He has developed widely-used methods for modelling environmental data with complex spatial dependencies and has collaborated extensively with ecologists and climate scientists.\n\nRobert is a methodologist at heart and joined DSAIL to find new application areas for his statistical expertise. He's particularly interested in health applications and would welcome approaches from anyone dealing with spatially-structured data. He has capacity to take on PhD students and is happy to contribute statistical expertise to grant applications.",
+      "last_updated": "2026-01-12"
+    },
+    {
+      "id": "priya-sharma",
+      "name": "Dr Priya Sharma",
+      "role": "Lecturer",
+      "department": "Lancaster Medical School",
+      "email": "p.sharma@lancaster.ac.uk",
+      "themes": [
+        "Health",
+        "Integrity"
+      ],
+      "narrative": "Dr Priya Sharma is a Lecturer in the Lancaster Medical School with a background in public health and health inequalities. Her research examines how algorithmic systems in healthcare might perpetuate or exacerbate existing health disparities, with a focus on risk prediction tools used in primary care.\n\nPriya joined DSAIL to bridge the gap between technical AI research and real-world health equity concerns. She's looking for collaborators with machine learning expertise who are interested in fairness, and she can offer deep knowledge of health systems and qualitative research methods. She's also keen to contribute to public engagement work around AI in healthcare.",
+      "last_updated": "2026-01-28"
+    },
+    {
+      "id": "james-thornton",
+      "name": "Dr James Thornton",
+      "role": "Research Fellow",
+      "department": "Lancaster Environment Centre",
+      "email": "j.thornton@lancaster.ac.uk",
+      "themes": [
+        "Environment",
+        "Foundations"
+      ],
+      "narrative": "Dr James Thornton is a Research Fellow in the Lancaster Environment Centre working on AI for biodiversity monitoring. He develops computer vision systems that can identify species from camera trap images and acoustic sensors, and is working on deploying these at scale in collaboration with conservation NGOs.\n\nJames joined DSAIL because he needs help with the infrastructure side\u2014building robust pipelines that can process large volumes of sensor data reliably. He's looking for collaborators with software engineering or MLOps experience. He can offer access to rich ecological datasets and connections to conservation organisations for anyone interested in environmental applications.",
+      "last_updated": "2026-01-19"
+    },
+    {
+      "id": "lisa-brennan",
+      "name": "Dr Lisa Brennan",
+      "role": "Senior Lecturer",
+      "department": "School of Psychology",
+      "email": "l.brennan@lancaster.ac.uk",
+      "themes": [
+        "Creativity",
+        "Integrity"
+      ],
+      "narrative": "Dr Lisa Brennan is a Senior Lecturer in the School of Psychology researching human-AI interaction and trust. She runs experiments examining how people perceive and respond to AI-generated content, and how interface design affects trust calibration in AI systems.\n\nLisa joined DSAIL to connect with people building AI systems who want to understand the human factors side. She's particularly interested in collaborating with the Creativity theme on how people experience AI-generated art, and with anyone working on explainable AI. She has experience securing ESRC funding and is looking for interdisciplinary grant opportunities.",
+      "last_updated": "2026-01-24"
+    },
+    {
+      "id": "omar-farouk",
+      "name": "Omar Farouk",
+      "role": "PhD Student",
+      "department": "School of Computing and Communications",
+      "email": "o.farouk@lancaster.ac.uk",
+      "themes": [
+        "Foundations",
+        "Health"
+      ],
+      "narrative": "Omar Farouk is a PhD student in the School of Computing and Communications developing privacy-preserving machine learning methods for healthcare data. His work focuses on federated learning approaches that allow hospitals to collaborate on model training without sharing sensitive patient data.\n\nOmar joined DSAIL to connect with clinicians who can help him understand real-world healthcare data challenges and to find collaborators interested in deploying privacy-preserving methods in practice. He's also keen to learn more about the regulatory landscape around health data from people working on the Integrity theme.",
+      "last_updated": "2026-01-26"
+    },
+    {
+      "id": "dr-james-moonkey",
+      "name": "Dr. James Moonkey",
+      "role": "Interdisciplinary facilitator",
+      "department": "Team building service",
+      "email": "moonkey@lancaster.ac.uk",
+      "themes": [
+        "Integrity"
+      ],
+      "narrative": "Dr. James Moonkey is an interdisciplinary facilitator in Lancaster's team building service who brings valuable expertise in translating ideas into funded, deliverable projects. With a specialization in healthcare operations, he has played a key role in helping DSAIL's Integrity theme develop a new grant focused on responsible healthcare operations uses of generative AI. His skills include grant writing, project delivery, and cross-disciplinary communication, and he has a strong interest in responsible AI and interdisciplinary collaboration.\n\nDr. Moonkey's particular strength lies in facilitating communication across disciplines and helping teams navigate the challenges of interdisciplinary collaboration. He is actively seeking opportunities to collaborate with other DSAIL members, particularly in grant writing and project delivery phases where his experience in bridging disciplinary gaps and ensuring successful implementation can be most valuable. While healthcare operations is his primary domain expertise, he is open to contributing his facilitation skills to interdisciplinary projects across other areas as well.",
+      "last_updated": "2026-01-31"
+    },
+    {
+      "id": "dr-aysha-fish",
+      "name": "Dr Aysha Salmon",
+      "role": "Postdoc",
+      "department": "Mathematics and Statistics",
+      "email": "fishy@lancaster.ac.uk",
+      "themes": [
+        "Foundations"
+      ],
+      "narrative": "Dr Aysha Salmon is a postdoc in the Department of Mathematics and Statistics, working with Chris Nemeth on the MARS project. Her research focuses on algorithmic optimization for machine learning approaches, with particular expertise in optimization for supercomputing clusters and computational scaling. She has strong skills in high-performance computing and ML algorithm efficiency.\n\nAysha joined DSAIL to increase visibility for her work and to position herself for future methodological collaborations. She is looking for researchers interested in methodological partnerships and can offer valuable expertise to anyone looking to scale up their computational approaches or improve the efficiency of their algorithms across various domains.",
+      "last_updated": "2026-01-31"
+    },
+    {
+      "id": "catherine-wright",
+      "name": "Prof Catherine Wright",
+      "role": "Professor",
+      "department": "Lancaster Law School",
+      "email": "c.wright@lancaster.ac.uk",
+      "themes": [
+        "Integrity"
+      ],
+      "narrative": "Prof Catherine Wright is a Professor in the Lancaster Law School specialising in technology law and data protection. She has advised government bodies on AI regulation and contributed to consultations on the UK's approach to AI governance. Her current research examines the legal implications of generative AI for intellectual property and liability frameworks.\n\nCatherine joined DSAIL to connect with technical researchers who can help her understand the capabilities and limitations of AI systems she writes about. She's particularly interested in collaborating with the Creativity theme on questions of authorship and IP in AI-generated works. She can offer legal expertise to grant applications and is happy to advise on regulatory compliance for AI research projects.",
+      "last_updated": "2026-01-29"
+    },
+    {
+      "id": "michael-oduya",
+      "name": "Dr Michael Oduya",
+      "role": "Lecturer",
+      "department": "Lancaster University Management School",
+      "email": "m.oduya@lancaster.ac.uk",
+      "themes": [
+        "Integrity",
+        "Foundations"
+      ],
+      "narrative": "Dr Michael Oduya is a Lecturer in the Lancaster University Management School researching the organisational implications of AI adoption. His work combines quantitative analysis of firm-level data with qualitative case studies of companies implementing AI systems, focusing on how AI changes work practices and decision-making structures.\n\nMichael joined DSAIL because he wants to understand AI technologies more deeply and connect with researchers building systems he studies. He's looking for collaborators interested in the human and organisational side of AI deployment, and can offer expertise in research design, survey methods, and access to industry contacts. He's particularly keen to work on projects examining responsible AI implementation in business contexts.",
+      "last_updated": "2026-01-27"
+    },
+    {
+      "id": "hannah-clarke",
+      "name": "Hannah Clarke",
+      "role": "PhD Student",
+      "department": "Lancaster Environment Centre",
+      "email": "h.clarke@lancaster.ac.uk",
+      "themes": [
+        "Environment"
+      ],
+      "narrative": "Hannah Clarke is a PhD student in the Lancaster Environment Centre developing machine learning models for soil carbon estimation using remote sensing data. Her work combines satellite imagery with ground-truth measurements to create scalable tools for monitoring carbon sequestration in agricultural landscapes.\n\nHannah joined DSAIL to find collaborators with expertise in computer vision and geospatial analysis. She's also interested in how to communicate uncertainty in her predictions to farmers and policymakers. She can offer access to extensive field datasets and connections to agricultural stakeholders in the North West.",
+      "last_updated": "2026-01-23"
+    },
+    {
+      "id": "benjamin-frost",
+      "name": "Dr Benjamin Frost",
+      "role": "Research Associate",
+      "department": "School of Computing and Communications",
+      "email": "b.frost@lancaster.ac.uk",
+      "themes": [
+        "Foundations"
+      ],
+      "narrative": "Dr Benjamin Frost is a Research Associate in the School of Computing and Communications working on natural language processing and large language models. His current project investigates methods for detecting and mitigating hallucinations in LLM outputs, with applications in automated fact-checking and scientific literature review.\n\nBenjamin joined DSAIL to find application domains where his NLP expertise could have real impact. He's particularly interested in health and environmental applications where accurate information extraction is critical. He can help colleagues integrate LLMs into their research workflows and is looking for collaborators with domain expertise who have text-heavy datasets.",
+      "last_updated": "2026-01-21"
+    },
+    {
+      "id": "grace-adebayo",
+      "name": "Dr Grace Adebayo",
+      "role": "Senior Lecturer",
+      "department": "Department of Linguistics and English Language",
+      "email": "g.adebayo@lancaster.ac.uk",
+      "themes": [
+        "Creativity",
+        "Foundations"
+      ],
+      "narrative": "Dr Grace Adebayo is a Senior Lecturer in the Department of Linguistics and English Language specialising in computational linguistics and corpus methods. She has developed tools for analysing linguistic patterns in large text collections and has recently turned her attention to studying the linguistic characteristics of AI-generated text.\n\nGrace joined DSAIL to collaborate with computer scientists working on language models and to contribute linguistic expertise to questions about AI and language. She's interested in how LLMs handle multilingual content, particularly African languages, and would welcome collaborations examining bias in language technologies. She can offer expertise in corpus construction and linguistic annotation.",
+      "last_updated": "2026-01-30"
+    },
+    {
+      "id": "thomas-riley",
+      "name": "Thomas Riley",
+      "role": "PhD Student",
+      "department": "Lancaster Medical School",
+      "email": "t.riley@lancaster.ac.uk",
+      "themes": [
+        "Health"
+      ],
+      "narrative": "Thomas Riley is a PhD student in the Lancaster Medical School investigating the use of machine learning for early detection of dementia from speech patterns. His interdisciplinary project combines clinical expertise with signal processing and NLP techniques to develop non-invasive screening tools.\n\nThomas joined DSAIL to connect with researchers who can help with the technical aspects of his speech analysis pipeline and to learn about best practices for clinical AI validation. He's also interested in the ethical dimensions of predictive health tools and how to ensure his work doesn't exacerbate health inequalities. He can offer access to clinical collaborators and patient involvement groups.",
+      "last_updated": "2026-01-17"
+    },
+    {
+      "id": "rachel-wood",
+      "name": "Dr Rachel Wood",
+      "role": "Lecturer",
+      "department": "Department of Politics, Philosophy and Religion",
+      "email": "r.wood@lancaster.ac.uk",
+      "themes": [
+        "Integrity"
+      ],
+      "narrative": "Dr Rachel Wood is a Lecturer in the Department of Politics, Philosophy and Religion working on the ethics of artificial intelligence. Her philosophical research examines questions of moral responsibility in AI systems, the ethics of autonomous weapons, and the implications of AI for human agency and autonomy.\n\nRachel joined DSAIL to ground her philosophical work in technical understanding and to contribute ethical analysis to applied AI research. She's looking for collaborators developing AI systems who want to think carefully about the ethical dimensions of their work. She teaches a popular module on AI ethics and is interested in developing new educational resources with DSAIL colleagues.",
+      "last_updated": "2026-01-14"
+    },
+    {
+      "id": "steven-barker",
+      "name": "Prof Steven Barker",
+      "role": "Professor",
+      "department": "School of Computing and Communications",
+      "email": "s.barker@lancaster.ac.uk",
+      "themes": [
+        "Foundations",
+        "Integrity"
+      ],
+      "narrative": "Prof Steven Barker is a Professor in the School of Computing and Communications with expertise in cybersecurity and adversarial machine learning. He leads research on the security vulnerabilities of AI systems, including work on data poisoning attacks, model extraction, and adversarial examples in computer vision.\n\nSteven joined DSAIL to raise awareness of security considerations in AI deployment and to find collaborators whose systems could benefit from security analysis. He's particularly interested in working with health and environment researchers to ensure AI systems are robust against manipulation. He has strong industry connections and experience with technology transfer.",
+      "last_updated": "2026-01-16"
+    },
+    {
+      "id": "nina-kowalski",
+      "name": "Dr Nina Kowalski",
+      "role": "Research Fellow",
+      "department": "Lancaster Environment Centre",
+      "email": "n.kowalski@lancaster.ac.uk",
+      "themes": [
+        "Environment"
+      ],
+      "narrative": "Dr Nina Kowalski is a Research Fellow in the Lancaster Environment Centre specialising in AI applications for water quality monitoring. She develops sensor networks and machine learning pipelines that provide real-time predictions of pollution events in rivers and coastal waters, working closely with the Environment Agency and water companies.\n\nNina joined DSAIL to find collaborators who can help improve the robustness of her prediction systems and to connect with researchers working on uncertainty quantification. She's also interested in how to make her tools more accessible to non-technical stakeholders. She can offer expertise in environmental sensor deployment and connections to regulatory bodies.",
+      "last_updated": "2026-01-20"
+    },
+    {
+      "id": "daniel-murphy",
+      "name": "Daniel Murphy",
+      "role": "PhD Student",
+      "department": "School of Computing and Communications",
+      "email": "d.murphy@lancaster.ac.uk",
+      "themes": [
+        "Foundations"
+      ],
+      "narrative": "Daniel Murphy is a PhD student in the School of Computing and Communications working on reinforcement learning for robotics. His research focuses on sim-to-real transfer, developing methods that allow robots trained in simulation to perform effectively in real-world environments with minimal additional training.\n\nDaniel joined DSAIL to connect with researchers who might have applications for robotic systems, particularly in environmental monitoring or healthcare. He's interested in the practical challenges of deploying AI in physical systems and would welcome collaborations with people working on real-world deployment. He has experience with ROS and various robotic platforms.",
+      "last_updated": "2026-01-25"
+    },
+    {
+      "id": "fiona-mcallister",
+      "name": "Dr Fiona McAllister",
+      "role": "Senior Lecturer",
+      "department": "Lancaster Medical School",
+      "email": "f.mcallister@lancaster.ac.uk",
+      "themes": [
+        "Health"
+      ],
+      "narrative": "Dr Fiona McAllister is a Senior Lecturer in the Lancaster Medical School and a practising GP with a research interest in AI-assisted diagnosis in primary care. She leads a project evaluating the real-world performance of AI diagnostic tools and studying how GPs integrate AI recommendations into their clinical decision-making.\n\nFiona joined DSAIL because she wants to bridge the gap between AI developers and frontline clinicians. She's looking for collaborators who are developing health AI tools and want feedback from clinical practice, and she can offer access to primary care networks and expertise in clinical trial design. She's passionate about ensuring AI tools work for both patients and practitioners.",
+      "last_updated": "2026-01-22"
+    },
+    {
+      "id": "alexander-petrov",
+      "name": "Dr Alexander Petrov",
+      "role": "Lecturer",
+      "department": "Department of Mathematics and Statistics",
+      "email": "a.petrov@lancaster.ac.uk",
+      "themes": [
+        "Foundations"
+      ],
+      "narrative": "Dr Alexander Petrov is a Lecturer in the Department of Mathematics and Statistics specialising in causal inference and graphical models. His methodological research develops new approaches for identifying causal effects from observational data, with applications in epidemiology and social science.\n\nAlexander joined DSAIL to find applied collaborations where causal reasoning is important\u2014he's particularly interested in health applications where understanding causal mechanisms rather than just predictions is crucial. He can help colleagues think through causal questions in their research and is keen to co-supervise PhD students working at the intersection of causal inference and machine learning.",
+      "last_updated": "2026-01-18"
+    },
+    {
+      "id": "julia-henderson",
+      "name": "Julia Henderson",
+      "role": "PhD Student",
+      "department": "School of Arts",
+      "email": "j.henderson@lancaster.ac.uk",
+      "themes": [
+        "Creativity"
+      ],
+      "narrative": "Julia Henderson is a PhD student in the School of Arts exploring the use of AI in interactive narrative and game design. Her practice-based research involves creating experimental games that use procedural generation and language models to create dynamic storytelling experiences that respond to player choices.\n\nJulia joined DSAIL to connect with NLP researchers who might help her push the boundaries of AI-driven narrative and to find collaborators interested in the creative applications of AI. She's also interested in questions about player agency and authorship in AI-generated narratives. She can offer expertise in game design and interactive media production.",
+      "last_updated": "2026-01-28"
+    },
+    {
+      "id": "christopher-webb",
+      "name": "Prof Christopher Webb",
+      "role": "Professor",
+      "department": "Lancaster Environment Centre",
+      "email": "c.webb@lancaster.ac.uk",
+      "themes": [
+        "Environment",
+        "Foundations"
+      ],
+      "narrative": "Prof Christopher Webb is a Professor in the Lancaster Environment Centre with expertise in ecological modelling and species distribution prediction. He has developed influential statistical methods for modelling how species respond to environmental change and has contributed to global biodiversity assessments.\n\nChristopher joined DSAIL to explore how modern machine learning approaches might enhance traditional ecological modelling and to find collaborators working on AI for conservation. He's interested in questions about interpretability\u2014he wants models that ecologists can understand and trust. He has extensive networks in the conservation community and experience leading large interdisciplinary projects.",
+      "last_updated": "2026-01-13"
+    },
+    {
+      "id": "yasmin-khan",
+      "name": "Dr Yasmin Khan",
+      "role": "Research Associate",
+      "department": "School of Psychology",
+      "email": "y.khan@lancaster.ac.uk",
+      "themes": [
+        "Health",
+        "Creativity"
+      ],
+      "narrative": "Dr Yasmin Khan is a Research Associate in the School of Psychology investigating the potential of AI-powered mental health interventions. Her current project evaluates chatbot-based therapy tools, examining both their clinical effectiveness and how users experience interactions with AI therapists.\n\nYasmin joined DSAIL to connect with NLP researchers developing conversational AI and to find collaborators interested in the psychological dimensions of human-AI interaction. She's particularly concerned with ensuring AI mental health tools are safe and effective for diverse populations. She can offer expertise in clinical psychology research methods and user experience evaluation.",
+      "last_updated": "2026-01-24"
+    },
+    {
+      "id": "ian-crawford",
+      "name": "Dr Ian Crawford",
+      "role": "Senior Lecturer",
+      "department": "School of Computing and Communications",
+      "email": "i.crawford@lancaster.ac.uk",
+      "themes": [
+        "Foundations"
+      ],
+      "narrative": "Dr Ian Crawford is a Senior Lecturer in the School of Computing and Communications specialising in computer vision and image analysis. His research focuses on medical imaging applications, developing deep learning methods for automated analysis of X-rays, CT scans, and histopathology slides.\n\nIan joined DSAIL to strengthen connections with clinical collaborators who can provide access to imaging datasets and help translate his methods into clinical practice. He's interested in questions about model interpretability and validation in medical contexts. He can offer expertise in deep learning for imaging and has experience with NHS research partnerships and data governance.",
+      "last_updated": "2026-01-19"
+    },
+    {
+      "id": "margaret-donnelly",
+      "name": "Prof Margaret Donnelly",
+      "role": "Professor",
+      "department": "Department of Sociology",
+      "email": "m.donnelly@lancaster.ac.uk",
+      "themes": [
+        "Integrity"
+      ],
+      "narrative": "Prof Margaret Donnelly is a Professor in the Department of Sociology researching the social implications of algorithmic systems. Her work examines how AI-driven decision-making affects social stratification, focusing on areas like hiring, credit, and welfare systems. She has published extensively on algorithmic discrimination and digital inequality.\n\nMargaret joined DSAIL to engage with technical researchers and to bring sociological perspectives to conversations about AI development. She's looking for collaborators interested in studying the social impacts of AI systems they're building, and can offer expertise in qualitative research methods and social theory. She's keen to contribute to public engagement activities that help communities understand how AI affects their lives.",
+      "last_updated": "2026-01-26"
+    },
+    {
+      "id": "peter-ng",
+      "name": "Dr Peter Ng",
+      "role": "Lecturer",
+      "department": "Lancaster University Management School",
+      "email": "p.ng@lancaster.ac.uk",
+      "themes": [
+        "Foundations",
+        "Environment"
+      ],
+      "narrative": "Dr Peter Ng is a Lecturer in the Lancaster University Management School specialising in operations research and supply chain optimisation. His research applies machine learning to logistics problems, developing predictive models for demand forecasting and optimisation algorithms for sustainable supply chain design.\n\nPeter joined DSAIL to find collaborators with environmental expertise who can help him work on green logistics and to connect with researchers developing novel optimisation methods. He's particularly interested in reducing the carbon footprint of supply chains through better AI-driven planning. He can offer expertise in operations research and industry connections in logistics and retail.",
+      "last_updated": "2026-01-21"
+    },
+    {
+      "id": "emily-saunders",
+      "name": "Emily Saunders",
+      "role": "PhD Student",
+      "department": "Department of Mathematics and Statistics",
+      "email": "e.saunders@lancaster.ac.uk",
+      "themes": [
+        "Foundations",
+        "Health"
+      ],
+      "narrative": "Emily Saunders is a PhD student in the Department of Mathematics and Statistics developing methods for time series analysis in healthcare applications. Her work focuses on anomaly detection in continuous patient monitoring data, aiming to identify early warning signs of clinical deterioration.\n\nEmily joined DSAIL to connect with clinicians who can help her understand the practical requirements of hospital monitoring systems and to find collaborators working on related health AI problems. She's interested in how to make her methods robust to the messy realities of clinical data. She can offer expertise in statistical time series methods and is keen to contribute to interdisciplinary projects.",
+      "last_updated": "2026-01-29"
+    },
+    {
+      "name": "Professor Chris Edwards",
+      "email": "chrisedwards@lancsater.ac.uk",
+      "role": "Professor",
+      "department": "School of Computing and Communications",
+      "themes": [
+        "Education"
+      ],
+      "narrative": "Professor Chris Edwards is a Professor of Computer Science in the School of Computing and Communications and the Education theme lead for DSI@Lancaster. He has been instrumental in developing data science education at Lancaster, leading the establishment of the MSc in Data Science\u2014a multidisciplinary programme run jointly by Computing and Communications and Mathematical Sciences, with input from the Environment Centre, Management School, and the Faculties of Health and Medicine, and Arts and Social Sciences. He is also the Director of the University's newly established Doctoral Academy.\n\nChris's research background spans network infrastructure, mobility, cybersecurity, and multimedia systems, and he teaches in Advanced Networking, Cyber Security, and Operating Systems. His role in DSAIL reflects his commitment to building the next generation of data science and AI researchers and practitioners across Lancaster.",
+      "last_updated": "2026-01-31"
+    },
+    {
+      "name": "Dr Katherine McDonough",
+      "email": "k.mcd@lancaster.ac.uk",
+      "role": "Deputy Theme Lead",
+      "department": "History",
+      "themes": [
+        "Foundations"
+      ],
+      "narrative": "Dr Katherine McDonough is a historian in the Department of History and a deputy lead of the Foundations theme at DSAIL. She specialises in eighteenth-century France and the spatial digital humanities, with expertise in the history of infrastructure, information, and their intersections with society, political culture, and the environment.\n\nKatherine has been a leader in establishing computational map studies as a new field bridging history, geography, computer vision, and AI. She led the development of MapReader, a software library that enables historians to analyse thousands of maps at scale\u2014the first software ever to receive the American Historical Association's Roy Rosenzweig Prize for Creativity in Digital History. Her major projects have included Living with Machines, Machines Reading Maps, GEODE, and Data/Culture, and she has contributed to datasets including 110 million words extracted from 57,000 historical maps.\n\nKatherine is open to collaborations across DSAIL's remit. She can offer expertise in developing AI methods for analysing historical documents\u2014particularly maps, newspapers, encyclopedias, and archival materials\u2014and welcomes approaches from anyone interested in digital humanities applications of AI. She is also keen to supervise PhD students working on eighteenth-century French history, histories of infrastructure and information, the history of mapping, or computational methods for historical research.",
+      "last_updated": "2026-02-01"
+    },
+    {
+      "name": "Dr Sally Keith",
+      "email": "sally@lancsater.ac.uk",
+      "role": "Senior Lecturer in Marine Biology",
+      "department": "Lancaster Environment Centre",
+      "themes": [
+        "Environment"
+      ],
+      "narrative": "Dr Sally Keith is a Senior Lecturer in Marine Biology in the Lancaster Environment Centre and the Environment theme lead for DSAIL. Her research uses coral reefs as a model system to understand how animal behaviour scales up to influence the diversity and distribution of life on Earth. Her team combines purpose-built fieldwork with a macroecological approach, conducting behavioural research across multiple global locations to identify generalisable rules for animal behaviour and understand how it is shaped by biotic and abiotic environments.\n\nSally's work aims to identify global geographical patterns in animal behaviour, capture the impact of environmental change on these patterns, predict ecological vulnerability, and offer solutions to increase ecosystem resilience. She is part of the wider LEC-REEFS research group at Lancaster.",
+      "last_updated": "2026-02-02"
+    },
+    {
+      "name": "Brian Green",
+      "email": "brian@lancaster.ac.uk",
+      "role": "Head of Innovation and Mobile Development",
+      "department": "ISS",
+      "themes": [
+        "Foundations"
+      ],
+      "narrative": "Brian Green is the Head of Innovation and Mobile Development at Lancaster University, where he leads a multi-disciplinary team of developers, creatives, marketers, and students. Using a co-production approach, his team delivers innovative solutions including attendance systems, digital wayfinding, mobile applications, and a campus voice skill.\n\nBrian joined DSAIL because of shared interests in building with technology and a collaborative spirit. He brings expertise in leading diverse teams and delivering practical digital solutions at scale, and is well-placed to connect with others interested in applied, user-facing innovation.",
+      "last_updated": "2026-02-11"
+    }
+  ]
+}

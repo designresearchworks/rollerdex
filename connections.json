@@ -1,0 +1,145 @@
+{
+  "connections": [
+    {
+      "source": "amira-hassan",
+      "target": "elena-varga",
+      "strength": "strong",
+      "type": "complementary",
+      "reason": "Amira specializes in uncertainty quantification and Bayesian methods, which Elena explicitly needs for her climate modeling work to better communicate confidence levels to policymakers."
+    },
+    {
+      "source": "marcus-okonkwo",
+      "target": "david-chen",
+      "strength": "strong",
+      "type": "collaboration",
+      "reason": "Marcus wants to explore ethical dimensions of healthcare AI and David works on algorithmic fairness with domain expertise interest in health applications."
+    },
+    {
+      "source": "sarah-mitchell",
+      "target": "catherine-wright",
+      "strength": "strong",
+      "type": "complementary",
+      "reason": "Sarah is investigating authorship questions in AI-generated art, and Catherine specializes in IP law for generative AI - a perfect match for legal expertise on creative AI."
+    },
+    {
+      "source": "robert-ainsworth",
+      "target": "hannah-clarke",
+      "strength": "strong",
+      "type": "complementary",
+      "reason": "Robert offers spatial statistics expertise and capacity for PhD students, while Hannah needs help with geospatial analysis for her soil carbon estimation work."
+    },
+    {
+      "source": "omar-farouk",
+      "target": "marcus-okonkwo",
+      "strength": "strong",
+      "type": "complementary",
+      "reason": "Omar develops privacy-preserving ML for healthcare and needs clinical input, while Marcus has extensive NHS connections and experience with healthcare data governance."
+    },
+    {
+      "source": "benjamin-frost",
+      "target": "thomas-riley",
+      "strength": "strong",
+      "type": "complementary",
+      "reason": "Benjamin offers NLP expertise for LLMs and Thomas needs technical help with speech analysis pipeline for dementia detection - clear methodological alignment."
+    },
+    {
+      "source": "lisa-brennan",
+      "target": "sarah-mitchell",
+      "strength": "medium",
+      "type": "shared_interest",
+      "reason": "Both study human interaction with AI-generated content - Lisa from psychology perspective and Sarah from arts practice, offering valuable interdisciplinary insights."
+    },
+    {
+      "source": "dr-james-moonkey",
+      "target": "priya-sharma",
+      "strength": "strong",
+      "type": "collaboration",
+      "reason": "Both work on responsible healthcare AI - James has grant writing expertise and Priya brings deep health equity knowledge, ideal for interdisciplinary funding applications."
+    },
+    {
+      "source": "amira-hassan",
+      "target": "nina-kowalski",
+      "strength": "medium",
+      "type": "complementary",
+      "reason": "Amira offers uncertainty quantification expertise that Nina needs for improving robustness of her water quality prediction systems."
+    },
+    {
+      "source": "benjamin-frost",
+      "target": "julia-henderson",
+      "strength": "medium",
+      "type": "complementary",
+      "reason": "Benjamin's NLP and LLM expertise could enhance Julia's AI-driven interactive narratives and procedural storytelling systems."
+    },
+    {
+      "source": "ian-crawford",
+      "target": "fiona-mcallister",
+      "strength": "strong",
+      "type": "complementary",
+      "reason": "Ian develops medical imaging AI and needs clinical validation input, while Fiona evaluates AI diagnostic tools in primary care and wants to bridge AI developers with practitioners."
+    },
+    {
+      "source": "alexander-petrov",
+      "target": "emily-saunders",
+      "strength": "medium",
+      "type": "methodological",
+      "reason": "Both work on advanced statistical methods with health applications - Alexander on causal inference and Emily on time series, offering co-supervision opportunities."
+    },
+    {
+      "source": "james-thornton",
+      "target": "dr-aysha-fish",
+      "strength": "medium",
+      "type": "complementary",
+      "reason": "James needs help with robust ML pipelines for processing large sensor data volumes, and Aysha specializes in computational scaling and optimization for ML approaches."
+    },
+    {
+      "source": "daniel-murphy",
+      "target": "james-thornton",
+      "strength": "medium",
+      "type": "collaboration",
+      "reason": "Daniel's robotics expertise could enhance James's biodiversity monitoring through robotic sensor deployment, and James offers environmental applications for robotic systems."
+    },
+    {
+      "source": "yasmin-khan",
+      "target": "benjamin-frost",
+      "strength": "medium",
+      "type": "complementary",
+      "reason": "Yasmin evaluates chatbot therapy tools and needs NLP expertise, while Benjamin works on LLMs and seeks health applications for his work."
+    },
+    {
+      "source": "christopher-webb",
+      "target": "robert-ainsworth",
+      "strength": "strong",
+      "type": "methodological",
+      "reason": "Both are senior methodologists working on spatial/ecological modeling - Christopher wants modern ML approaches and Robert seeks new environmental applications for his spatial statistics."
+    },
+    {
+      "source": "priya-sharma",
+      "target": "david-chen",
+      "strength": "strong",
+      "type": "shared_interest",
+      "reason": "Both research algorithmic fairness in high-stakes applications - Priya in healthcare disparities and David in public sector decision-making, with overlapping interests in health equity."
+    },
+    {
+      "source": "michael-oduya",
+      "target": "margaret-donnelly",
+      "strength": "medium",
+      "type": "methodological",
+      "reason": "Both study organizational/social impacts of AI from different angles - Michael from management perspective and Margaret from sociology, offering complementary research methods."
+    },
+    {
+      "source": "grace-adebayo",
+      "target": "benjamin-frost",
+      "strength": "medium",
+      "type": "shared_interest",
+      "reason": "Both work on language technologies - Grace studies linguistic patterns in AI-generated text and Benjamin develops NLP methods, particularly valuable for bias detection in language models."
+    },
+    {
+      "source": "joseph-lindley",
+      "target": "rachel-wood",
+      "strength": "medium",
+      "type": "cross_theme",
+      "reason": "Joseph's practice-based design research on AI and Rachel's AI ethics expertise could collaborate on educational resources and public engagement around responsible AI development."
+    }
+  ],
+  "generated_at": "2026-01-31"
+}

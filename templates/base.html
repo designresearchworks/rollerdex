@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DSAIL Rollerdex{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header>
+        <a href="/" class="logo">DSAIL <span>Rollerdex</span></a>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/onboarding">Onboarding</a>
+            <a href="/discovery">Discovery</a>
+            <a href="/explore">Explore</a>
+            <a href="/rolodex">Rolodex</a>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block modals %}{% endblock %}
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

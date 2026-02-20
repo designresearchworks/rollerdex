@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Network - DSAIL Rollerdex</title>
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .explore-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100vw;
+        }
+        
+        .explore-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .header-top h1 {
+            font-size: 1.3rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        .nav-links a:hover {
+            opacity: 1;
+        }
+        
+        .query-form {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .query-input {
+            flex: 1;
+            padding: 0.6rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+        
+        .query-input::placeholder {
+            color: #999;
+        }
+        
+        .query-submit {
+            padding: 0.6rem 1.25rem;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .query-submit:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .query-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .suggestions {
+            margin-top: 0.6rem;
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+        
+        .suggestion {
+            padding: 0.3rem 0.7rem;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: white;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .suggestion:hover {
+            background: rgba(255,255,255,0.25);
+        }
+        
+        .graph-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #network-graph {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .viz-info {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: white;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+            max-width: 350px;
+            z-index: 100;
+            display: none;
+        }
+        
+        .viz-info.visible {
+            display: block;
+        }
+        
+        .viz-info h2 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+            color: #333;
+        }
+        
+        .viz-info p {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255,255,255,0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 200;
+        }
+        
+        .loading-overlay.hidden {
+            display: none;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e9ecef;
+            border-top-color: #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .legend {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            background: white;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            font-size: 0.8rem;
+            z-index: 100;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        
+        .legend-node {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        
+        .detail-panel {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            max-width: 320px;
+            z-index: 100;
+            display: none;
+        }
+        
+        .detail-panel.visible {
+            display: block;
+        }
+        
+        .detail-panel h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+            padding-right: 1.5rem;
+        }
+        
+        .detail-panel .role {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 0.25rem;
+        }
+        
+        .detail-panel .department {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 0.5rem;
+        }
+        
+        .detail-panel .relevance {
+            font-size: 0.85rem;
+            color: #333;
+            background: #f0f7ff;
+            padding: 0.5rem;
+            border-radius: 4px;
+            border-left: 3px solid #667eea;
+        }
+        
+        .detail-panel .themes {
+            display: flex;
+            gap: 0.25rem;
+            margin-top: 0.75rem;
+            flex-wrap: wrap;
+        }
+        
+        .detail-panel .theme-tag {
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: white;
+        }
+        
+        .detail-panel .close-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #999;
+            line-height: 1;
+        }
+        
+        .detail-panel .close-btn:hover {
+            color: #333;
+        }
+        
+        .edge-panel {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            max-width: 500px;
+            z-index: 100;
+            display: none;
+            text-align: center;
+        }
+        
+        .edge-panel.visible {
+            display: block;
+        }
+        
+        .edge-panel .people {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .edge-panel .annotation {
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .placeholder {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #999;
+            font-size: 1.1rem;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .placeholder.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="explore-container">
+        <div class="explore-header">
+            <div class="header-top">
+                <h1>🔍 Explore Connections</h1>
+                <nav class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="/onboarding">Onboarding</a>
+                    <a href="/discovery">Discovery</a>
+                    <a href="/explore">Explore</a>
+                    <a href="/rolodex">Rolodex</a>
+                </nav>
+            </div>
+            <form class="query-form" id="query-form">
+                <input 
+                    type="text" 
+                    class="query-input" 
+                    id="query-input"
+                    placeholder="e.g., Show connections between people interested in creativity..."
+                    autocomplete="off"
+                >
+                <button type="submit" class="query-submit" id="query-submit">
+                    Visualize
+                </button>
+            </form>
+            <div class="suggestions">
+                <span class="suggestion" data-query="Show connections between people in the Creativity theme">Creativity theme</span>
+                <span class="suggestion" data-query="How might Health researchers collaborate with Foundations?">Health + Foundations</span>
+                <span class="suggestion" data-query="Who could supervise PhD students?">PhD supervision</span>
+                <span class="suggestion" data-query="Show potential grant partnerships for environmental AI">Environmental grants</span>
+                <span class="suggestion" data-query="Who works on uncertainty quantification and who needs it?">Uncertainty quantification</span>
+            </div>
+        </div>
+        
+        <div class="graph-container">
+            <div class="placeholder" id="placeholder">
+                Enter a query above to explore connections between DSAIL members
+            </div>
+            <div id="network-graph"></div>
+            
+            <div class="loading-overlay hidden" id="loading">
+                <div class="spinner"></div>
+                <p>Analyzing connections...</p>
+            </div>
+            
+            <div class="viz-info" id="viz-info">
+                <h2 id="viz-title"></h2>
+                <p id="viz-description"></p>
+            </div>
+            
+            <div class="detail-panel" id="detail-panel">
+                <button class="close-btn" id="close-detail">&times;</button>
+                <h3 id="detail-name"></h3>
+                <div class="role" id="detail-role"></div>
+                <div class="department" id="detail-department"></div>
+                <div class="relevance" id="detail-relevance"></div>
+                <div class="themes" id="detail-themes"></div>
+            </div>
+            
+            <div class="edge-panel" id="edge-panel">
+                <div class="people" id="edge-people"></div>
+                <div class="annotation" id="edge-annotation"></div>
+            </div>
+            
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-node" style="background: #3498db;"></div>
+                    <span>Foundations</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-node" style="background: #e74c3c;"></div>
+                    <span>Health</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-node" style="background: #2ecc71;"></div>
+                    <span>Environment</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-node" style="background: #9b59b6;"></div>
+                    <span>Creativity</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-node" style="background: #f39c12;"></div>
+                    <span>Integrity</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const themeColors = {
+            'Foundations': '#3498db',
+            'Health': '#e74c3c',
+            'Environment': '#2ecc71',
+            'Creativity': '#9b59b6',
+            'Integrity': '#f39c12'
+        };
+
+        const strengthConfig = {
+            'strong': { color: '#2ecc71', width: 4, dashes: false },
+            'medium': { color: '#f39c12', width: 3, dashes: false },
+            'weak': { color: '#95a5a6', width: 2, dashes: [5, 5] }
+        };
+
+        let network = null;
+        let nodesData = [];
+        let edgesData = [];
+
+        function getNodeColor(themes) {
+            if (!themes || themes.length === 0) return '#667eea';
+            return themeColors[themes[0]] || '#667eea';
+        }
+
+        async function runQuery(query) {
+            const loading = document.getElementById('loading');
+            const placeholder = document.getElementById('placeholder');
+            const vizInfo = document.getElementById('viz-info');
+            const submitBtn = document.getElementById('query-submit');
+            
+            loading.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Analyzing...';
+            hideDetailPanel();
+            hideEdgePanel();
+            
+            try {
+                const response = await fetch('/api/visualize', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query })
+                });
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    alert('Error: ' + data.error);
+                    placeholder.classList.remove('hidden');
+                    return;
+                }
+                
+                document.getElementById('viz-title').textContent = data.title || 'Network Visualization';
+                document.getElementById('viz-description').textContent = data.description || '';
+                vizInfo.classList.add('visible');
+                
+                nodesData = data.nodes || [];
+                edgesData = data.edges || [];
+                
+                if (nodesData.length === 0) {
+                    placeholder.textContent = data.description || 'No relevant members found for this query.';
+                    placeholder.classList.remove('hidden');
+                    return;
+                }
+                
+                renderNetwork(data);
+                
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error running query. Check console for details.');
+                placeholder.classList.remove('hidden');
+            } finally {
+                loading.classList.add('hidden');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Visualize';
+            }
+        }
+
+        function renderNetwork(data) {
+            const container = document.getElementById('network-graph');
+            
+            const nodes = new vis.DataSet(
+                data.nodes.map(node => ({
+                    id: node.id,
+                    label: node.name,
+                    title: node.relevance,
+                    color: {
+                        background: getNodeColor(node.themes),
+                        border: getNodeColor(node.themes),
+                        highlight: {
+                            background: getNodeColor(node.themes),
+                            border: '#333'
+                        }
+                    },
+                    font: { color: '#333', size: 14 },
+                    shape: 'dot',
+                    size: 25
+                }))
+            );
+
+            const edges = new vis.DataSet(
+                data.edges.map((edge, i) => {
+                    const config = strengthConfig[edge.strength] || strengthConfig.medium;
+                    return {
+                        id: i,
+                        from: edge.source,
+                        to: edge.target,
+                        label: edge.label || '',
+                        color: { color: config.color, highlight: config.color },
+                        width: config.width,
+                        dashes: config.dashes,
+                        font: { size: 11, color: '#555', strokeWidth: 3, strokeColor: '#ffffff' },
+                        smooth: { type: 'continuous' }
+                    };
+                })
+            );
+
+            const options = {
+                nodes: {
+                    borderWidth: 2,
+                    shadow: true
+                },
+                edges: {
+                    shadow: true,
+                    smooth: {
+                        type: 'continuous'
+                    }
+                },
+                physics: {
+                    forceAtlas2Based: {
+                        gravitationalConstant: -100,
+                        centralGravity: 0.01,
+                        springLength: 200,
+                        springConstant: 0.05
+                    },
+                    solver: 'forceAtlas2Based',
+                    stabilization: {
+                        iterations: 150
+                    }
+                },
+                interaction: {
+                    hover: true,
+                    tooltipDelay: 100
+                }
+            };
+
+            if (network) {
+                network.destroy();
+            }
+
+            network = new vis.Network(container, { nodes, edges }, options);
+
+            network.on('click', function(params) {
+                if (params.nodes.length > 0) {
+                    const nodeId = params.nodes[0];
+                    const node = nodesData.find(n => n.id === nodeId);
+                    if (node) {
+                        showDetailPanel(node);
+                        hideEdgePanel();
+                    }
+                } else if (params.edges.length > 0) {
+                    const edgeId = params.edges[0];
+                    const edge = edgesData[edgeId];
+                    if (edge) {
+                        showEdgePanel(edge);
+                        hideDetailPanel();
+                    }
+                } else {
+                    hideDetailPanel();
+                    hideEdgePanel();
+                }
+            });
+
+            console.log('Network rendered with', data.nodes.length, 'nodes and', data.edges.length, 'edges');
+        }
+
+        function showDetailPanel(node) {
+            const panel = document.getElementById('detail-panel');
+            document.getElementById('detail-name').textContent = node.name;
+            document.getElementById('detail-role').textContent = node.role;
+            document.getElementById('detail-department').textContent = node.department;
+            document.getElementById('detail-relevance').textContent = node.relevance || 'Relevant to your query';
+            
+            const themesContainer = document.getElementById('detail-themes');
+            themesContainer.innerHTML = (node.themes || []).map(t => 
+                `<span class="theme-tag" style="background: ${themeColors[t] || '#667eea'}">${t}</span>`
+            ).join('');
+            
+            panel.classList.add('visible');
+        }
+
+        function hideDetailPanel() {
+            document.getElementById('detail-panel').classList.remove('visible');
+        }
+
+        function showEdgePanel(edge) {
+            const panel = document.getElementById('edge-panel');
+            const sourceNode = nodesData.find(n => n.id === edge.source);
+            const targetNode = nodesData.find(n => n.id === edge.target);
+            
+            document.getElementById('edge-people').textContent = 
+                `${sourceNode?.name || edge.source} ↔ ${targetNode?.name || edge.target}`;
+            document.getElementById('edge-annotation').textContent = edge.annotation || edge.label || '';
+            
+            panel.classList.add('visible');
+        }
+
+        function hideEdgePanel() {
+            document.getElementById('edge-panel').classList.remove('visible');
+        }
+
+        document.getElementById('query-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const query = document.getElementById('query-input').value.trim();
+            if (query) {
+                runQuery(query);
+            }
+        });
+
+        document.querySelectorAll('.suggestion').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const query = this.dataset.query;
+                document.getElementById('query-input').value = query;
+                runQuery(query);
+            });
+        });
+
+        document.getElementById('close-detail').addEventListener('click', hideDetailPanel);
+    </script>
+</body>
+</html>

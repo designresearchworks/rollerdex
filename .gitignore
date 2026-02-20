@@ -1,0 +1,6 @@
+.flask_sessions
+venv/
+__pycache__/
+*.pyc
+.env
+*.zip

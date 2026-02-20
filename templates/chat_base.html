@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="card chat-container">
+    <div class="card-header">
+        <h1>{% block chat_title %}Chat{% endblock %}</h1>
+        <p>{% block chat_description %}{% endblock %}</p>
+    </div>
+
+    <div class="chat-messages" id="chatMessages"></div>
+
+    <div class="chat-input-container">
+        <div class="chat-input-wrapper">
+            <input
+                type="text"
+                class="chat-input"
+                id="chatInput"
+                placeholder="{% block input_placeholder %}Type your message...{% endblock %}"
+                autocomplete="off"
+            >
+            <button class="btn" id="sendButton">{% block button_text %}Send{% endblock %}</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const sendButton = document.getElementById('sendButton');
+
+    // Configure marked for safe rendering
+    marked.setOptions({
+        breaks: true,
+        gfm: true
+    });
+
+    // Chat configuration - override these in child templates
+    const chatConfig = {
+        apiEndpoint: '{% block api_endpoint %}/api/chat{% endblock %}',
+        assistantAvatar: '{% block assistant_avatar %}🤖{% endblock %}',
+        welcomeMessage: `{% block welcome_message %}Hello! How can I help you?{% endblock %}`,
+        onResponse: function(data) {} // Override for custom handling
+    };
+
+    window.addEventListener('load', () => {
+        addMessage('assistant', chatConfig.welcomeMessage);
+    });
+
+    function addMessage(role, content, extras = {}) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${role}`;
+
+        const avatar = document.createElement('div');
+        avatar.className = 'message-avatar';
+        avatar.textContent = role === 'assistant' ? chatConfig.assistantAvatar : '👤';
+
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'message-content';
+        
+        if (role === 'assistant') {
+            contentDiv.innerHTML = marked.parse(content);
+        } else {
+            contentDiv.textContent = content;
+        }
+
+        // Handle extras (like saved badge)
+        if (extras.showSavedBadge) {
+            const badge = document.createElement('div');
+            badge.className = 'badge saved-badge';
+            badge.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                </svg>
+                Profile Saved
+            `;
+            contentDiv.appendChild(badge);
+        }
+
+        messageDiv.appendChild(avatar);
+        messageDiv.appendChild(contentDiv);
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function addTypingIndicator() {
+        const typingDiv = document.createElement('div');
+        typingDiv.className = 'message assistant';
+        typingDiv.id = 'typingIndicator';
+
+        const avatar = document.createElement('div');
+        avatar.className = 'message-avatar';
+        avatar.textContent = chatConfig.assistantAvatar;
+
+        const indicator = document.createElement('div');
+        indicator.className = 'message-content typing-indicator';
+        indicator.innerHTML = '<span></span><span></span><span></span>';
+
+        typingDiv.appendChild(avatar);
+        typingDiv.appendChild(indicator);
+        chatMessages.appendChild(typingDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+        const indicator = document.getElementById('typingIndicator');
+        if (indicator) indicator.remove();
+    }
+
+    async function sendMessage() {
+        const message = chatInput.value.trim();
+        if (!message) return;
+
+        chatInput.value = '';
+        chatInput.disabled = true;
+        sendButton.disabled = true;
+
+        addMessage('user', message);
+        addTypingIndicator();
+
+        try {
+            const response = await fetch(chatConfig.apiEndpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message })
+            });
+
+            const data = await response.json();
+            removeTypingIndicator();
+            
+            // Call custom response handler
+            chatConfig.onResponse(data);
+            
+            addMessage('assistant', data.response, {
+                showSavedBadge: data.profile_saved || false
+            });
+
+        } catch (error) {
+            removeTypingIndicator();
+            addMessage('assistant', 'Sorry, something went wrong. Please try again.');
+            console.error('Error:', error);
+        }
+
+        chatInput.disabled = false;
+        sendButton.disabled = false;
+        chatInput.focus();
+    }
+
+    sendButton.addEventListener('click', sendMessage);
+    chatInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendMessage();
+    });
+</script>
+{% block extra_scripts %}{% endblock %}
+{% endblock %}

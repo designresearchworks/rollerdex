@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+
+{% block title %}DSAIL Directory - Rolodex{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📋 Rolodex</h1>
+    <p>Find and connect with lab members</p>
+</div>
+
+<div class="rolodex-filters">
+    <input type="text" class="search-input" id="search" placeholder="Search by name, role, or research interest...">
+    <div class="theme-filters" id="theme-filters"></div>
+</div>
+
+<div class="rolodex-stats" id="rolodex-stats"></div>
+
+<div class="rolodex-grid" id="rolodex-grid">
+    <div class="loading-state">
+        <div class="loading-spinner"></div>
+        <p>Loading members...</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const themeColors = {
+        'Foundations': '#3498db',
+        'Health': '#e74c3c',
+        'Environment': '#2ecc71',
+        'Creativity': '#9b59b6',
+        'Integrity': '#f39c12'
+    };
+
+    let allPeople = [];
+    let filteredPeople = [];
+    let activeTheme = 'all';
+
+    function getInitials(name) {
+        return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+    }
+
+    function getPrimaryColor(themes) {
+        if (themes && themes.length > 0) {
+            return themeColors[themes[0]] || '#6c63ff';
+        }
+        return '#6c63ff';
+    }
+
+    function renderThemeFilters() {
+        const themes = ['all', ...Object.keys(themeColors)];
+        const container = document.getElementById('theme-filters');
+        
+        container.innerHTML = themes.map(theme => {
+            const isAll = theme === 'all';
+            const isActive = activeTheme === theme;
+            const bgColor = isAll ? 'rgba(255,255,255,0.1)' : themeColors[theme];
+            const activeClass = isActive ? 'active' : '';
+            const label = isAll ? '🏷️ All' : theme;
+            
+            return `<button class="theme-btn ${activeClass}" style="background: ${bgColor};" onclick="filterByTheme('${theme}')">${label}</button>`;
+        }).join('');
+    }
+
+    function filterByTheme(theme) {
+        activeTheme = theme;
+        renderThemeFilters();
+        applyFilters();
+    }
+
+    function applyFilters() {
+        const query = document.getElementById('search').value.toLowerCase().trim();
+        
+        filteredPeople = allPeople.filter(p => {
+            if (activeTheme !== 'all') {
+                if (!p.themes || !p.themes.includes(activeTheme)) {
+                    return false;
+                }
+            }
+            
+            if (query) {
+                const searchFields = [
+                    p.name,
+                    p.role,
+                    p.department,
+                    p.bio,
+                    p.narrative,
+                    p.research_interests,
+                    ...(p.themes || [])
+                ].filter(Boolean).join(' ').toLowerCase();
+                
+                if (!searchFields.includes(query)) {
+                    return false;
+                }
+            }
+            
+            return true;
+        });
+
+        renderStats();
+        renderGrid();
+    }
+
+    function renderStats() {
+        const container = document.getElementById('rolodex-stats');
+        const themeCounts = {};
+        
+        filteredPeople.forEach(p => {
+            (p.themes || []).forEach(t => {
+                themeCounts[t] = (themeCounts[t] || 0) + 1;
+            });
+        });
+
+        container.innerHTML = `
+            <div class="stat-item">
+                <span class="stat-number">${filteredPeople.length}</span>
+                <span class="stat-label">Members</span>
+            </div>
+            ${Object.entries(themeCounts).map(([theme, count]) => `
+                <div class="stat-item" style="border-color: ${themeColors[theme] || '#6c63ff'}">
+                    <span class="stat-number">${count}</span>
+                    <span class="stat-label">${theme}</span>
+                </div>
+            `).join('')}
+        `;
+    }
+
+    function toggleExpand(cardId) {
+        const content = document.getElementById(cardId);
+        const btn = content.nextElementSibling;
+        
+        if (content.classList.contains('collapsed')) {
+            content.classList.remove('collapsed');
+            btn.textContent = '▲ Less';
+        } else {
+            content.classList.add('collapsed');
+            btn.textContent = '▼ More';
+        }
+    }
+
+    function renderGrid() {
+        const container = document.getElementById('rolodex-grid');
+        
+        if (filteredPeople.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <span class="empty-icon">🔍</span>
+                    <p>No members found matching your criteria</p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = filteredPeople.map((person, index) => {
+            const color = getPrimaryColor(person.themes);
+            const narrative = person.narrative || person.bio || person.research_interests || '';
+            const isLong = narrative.length > 300;
+            const cardId = `narrative-${index}`;
+            
+            return `
+                <div class="member-card">
+                    <div class="member-card-accent" style="background: ${color};"></div>
+                    
+                    <div class="member-header">
+                        <div class="member-avatar" style="background: ${color};">
+                            ${getInitials(person.name)}
+                        </div>
+                        <div class="member-info">
+                            <h3 class="member-name">${person.name}</h3>
+                            <p class="member-role">${person.role || 'Researcher'}</p>
+                            ${person.department ? `<p class="member-dept">${person.department}</p>` : ''}
+                        </div>
+                    </div>
+                    
+                    ${(person.themes && person.themes.length > 0) ? `
+                        <div class="member-themes">
+                            ${person.themes.map(t => 
+                                `<span class="theme-tag" style="background: ${themeColors[t] || '#6c63ff'}">${t}</span>`
+                            ).join('')}
+                        </div>
+                    ` : ''}
+                    
+                    ${narrative ? `
+                        <div class="member-about">
+                            <p class="about-label">About</p>
+                            <div id="${cardId}" class="about-content ${isLong ? 'collapsed' : ''}">${narrative}</div>
+                            ${isLong ? `<button class="expand-btn" onclick="toggleExpand('${cardId}')">▼ More</button>` : ''}
+                        </div>
+                    ` : ''}
+                    
+                    ${(person.email || person.website) ? `
+                        <div class="member-contact">
+                            ${person.email ? `<a href="mailto:${person.email}">📧 Email</a>` : ''}
+                            ${person.website ? `<a href="${person.website}" target="_blank">🌐 Website</a>` : ''}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }).join('');
+    }
+
+    function showError(message) {
+        document.getElementById('rolodex-grid').innerHTML = `
+            <div class="error-state">
+                <span class="error-icon">⚠️</span>
+                <p>${message}</p>
+            </div>
+        `;
+    }
+
+    async function loadPeople() {
+        try {
+            const response = await fetch('/api/people');
+            
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+            
+            const data = await response.json();
+            allPeople = data.people || [];
+            
+            if (allPeople.length === 0) {
+                document.getElementById('rolodex-grid').innerHTML = `
+                    <div class="empty-state">
+                        <span class="empty-icon">📭</span>
+                        <p>No members in the directory yet</p>
+                        <a href="/onboarding" class="btn" style="margin-top: 1rem;">Add Members</a>
+                    </div>
+                `;
+                document.getElementById('rolodex-stats').innerHTML = '';
+                return;
+            }
+            
+            filteredPeople = [...allPeople];
+            renderThemeFilters();
+            renderStats();
+            renderGrid();
+            
+        } catch (error) {
+            console.error('Error:', error);
+            showError('Unable to load directory');
+        }
+    }
+
+    document.getElementById('search').addEventListener('input', applyFilters);
+    document.addEventListener('DOMContentLoaded', loadPeople);
+</script>
+{% endblock %}

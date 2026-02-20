@@ -1,0 +1,28 @@
+{
+  "members": [
+    {
+      "id": "joseph-lindley",
+      "name": "Dr Joseph Lindley",
+      "role": "Senior Research Fellow",
+      "department": "School of Arts",
+      "email": "j.lindley@lancaster.ac.uk",
+      "themes": [
+        "Creativity"
+      ],
+      "narrative": "Dr Joseph Lindley is a Senior Research Fellow in the School of Arts and leads the Creativity theme at DSAIL. His practice-based design research explores AI through multiple lenses. He runs Design Research Works, a project demonstrating the value of design research, and has created Shadowplay, an interactive installation using real-time AI image generation to create engaging and educational experiences. Shadowplay is built on PromptTank, a custom interface embodying his concept of PromptCraft. He is also a member of RAIL (Responsible AI Licensing), which uses software licensing to promote responsible AI adoption, and runs a project introducing primary school children to AI.\n\nJoseph is interested in how institutions adapt to generative AI and co-authored the School of Arts whitepaper on AI and Design Pedagogy. He joined DSAIL to make connections and participate in interdisciplinary funding applications where his expertise in practice-based design research and AI is relevant.",
+      "last_updated": "2026-01-31"
+    },
+    {
+      "id": "amira-hassan",
+      "name": "Dr Amira Hassan",
+      "role": "Lecturer",
+      "department": "School of Computing and Communications",
+      "email": "a.hassan@lancaster.ac.uk",
+      "themes": [
+        "Foundations"
+      ],
+      "narrative": "Dr Amira Hassan is a Lecturer in the School of Computing and Communications working on probabilistic machine learning and uncertainty quantification. She is particularly interested in making ML models more interpretable and reliable in high-stakes settings. She leads a small research group focused on Bayesian deep learning and has recently secured an EPSRC New Investigator Award.\n\nAmira joined DSAIL to find collaborators in application domains\u2014she's keen to work with people who have real-world problems where uncertainty matters, particularly in health or environmental monitoring. She's happy to advise colleagues on ML methodology and is looking to co-supervise PhD students with researchers from other disciplines.",
+      "last_updated": "2026-01-20"
+    }
+  ]
+}

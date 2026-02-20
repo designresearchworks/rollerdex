@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Test</title>
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        #network {
+            width: 100%;
+            height: 700px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>DSAIL Network Visualization</h1>
+    <div id="network"></div>
+
+    <script>
+        const data = {
+            "edges": [
+                {"reason": "Amira specializes in uncertainty quantification and Bayesian methods, which Elena explicitly needs for her climate models to better communicate confidence levels to policymakers.", "source": "amira-hassan", "strength": "strong", "target": "elena-varga", "type": "complementary"},
+                {"reason": "Nina seeks collaborators to improve robustness and uncertainty quantification for her water quality prediction systems, matching perfectly with Amira's expertise in probabilistic ML and uncertainty quantification.", "source": "amira-hassan", "strength": "strong", "target": "nina-kowalski", "type": "complementary"},
+                {"reason": "Marcus brings extensive NHS experience with clinical AI deployment and wants ethical perspectives, while David specializes in algorithmic fairness and auditing public sector AI systems.", "source": "marcus-okonkwo", "strength": "strong", "target": "david-chen", "type": "cross_theme"},
+                {"reason": "Marcus has extensive NHS connections and clinical AI experience, while Priya researches health inequalities in algorithmic systems - perfect collaboration for health equity in AI.", "source": "marcus-okonkwo", "strength": "strong", "target": "priya-sharma", "type": "collaboration"},
+                {"reason": "Both work with spatial statistics and environmental data - Robert offers Gaussian processes expertise while Christopher seeks to enhance ecological modeling with modern methods.", "source": "robert-ainsworth", "strength": "strong", "target": "christopher-webb", "type": "methodological"},
+                {"reason": "Benjamin works on NLP and LLMs while Grace specializes in computational linguistics and studying AI-generated text - strong complementary expertise in language technologies.", "source": "benjamin-frost", "strength": "strong", "target": "grace-adebayo", "type": "methodological"},
+                {"reason": "Thomas needs technical help with NLP aspects of his speech analysis for dementia detection, and Benjamin offers NLP expertise looking for health applications.", "source": "benjamin-frost", "strength": "strong", "target": "thomas-riley", "type": "complementary"},
+                {"reason": "Julia seeks NLP researchers to enhance AI-driven narrative in games, while Benjamin is looking for creative applications of his language model expertise.", "source": "benjamin-frost", "strength": "medium", "target": "julia-henderson", "type": "complementary"},
+                {"reason": "Sarah researches authorship and ownership in AI-generated art and seeks legal/ethical expertise, while Catherine specializes in IP law for generative AI and wants to understand AI capabilities.", "source": "sarah-mitchell", "strength": "strong", "target": "catherine-wright", "type": "complementary"},
+                {"reason": "Both work on human-AI interaction - Joseph creates educational AI experiences and Lisa studies how people perceive AI-generated content and interface design effects.", "source": "joseph-lindley", "strength": "medium", "target": "lisa-brennan", "type": "shared_interest"},
+                {"reason": "Omar develops privacy-preserving ML for healthcare and needs clinical expertise, while Marcus has extensive NHS connections and experience with healthcare data governance.", "source": "omar-farouk", "strength": "strong", "target": "marcus-okonkwo", "type": "complementary"},
+                {"reason": "James needs help with robust pipelines for processing large sensor data volumes, and Aysha specializes in computational scaling and optimization for ML approaches.", "source": "james-thornton", "strength": "medium", "target": "dr-aysha-fish", "type": "complementary"},
+                {"reason": "Both have healthcare operations expertise - Moonkey facilitates responsible healthcare AI grants while Marcus deploys AI systems in NHS trusts, perfect for grant collaboration.", "source": "dr-james-moonkey", "strength": "strong", "target": "marcus-okonkwo", "type": "collaboration"},
+                {"reason": "Ian develops computer vision for medical imaging and seeks clinical collaborators with NHS access, while Marcus has extensive NHS connections and clinical AI deployment experience.", "source": "ian-crawford", "strength": "strong", "target": "marcus-okonkwo", "type": "complementary"},
+                {"reason": "Alexander specializes in causal inference for health applications where understanding mechanisms matters, while Priya studies how healthcare algorithms affect health disparities - causal understanding is crucial.", "source": "alexander-petrov", "strength": "strong", "target": "priya-sharma", "type": "methodological"},
+                {"reason": "Yasmin evaluates chatbot-based therapy tools and needs NLP expertise for conversational AI, while Benjamin works on NLP/LLMs and seeks health applications.", "source": "yasmin-khan", "strength": "strong", "target": "benjamin-frost", "type": "complementary"},
+                {"reason": "Steven specializes in AI security vulnerabilities and wants to work with health researchers, while Marcus deploys AI systems in NHS that could benefit from security analysis.", "source": "steven-barker", "strength": "medium", "target": "marcus-okonkwo", "type": "complementary"},
+                {"reason": "Daniel develops robotics for environmental monitoring applications, while James works on biodiversity monitoring and has connections to conservation organizations needing robotic systems.", "source": "daniel-murphy", "strength": "medium", "target": "james-thornton", "type": "complementary"},
+                {"reason": "Emily develops anomaly detection for patient monitoring and needs clinical expertise, while Fiona is a practicing GP who bridges AI developers with frontline clinicians.", "source": "emily-saunders", "strength": "strong", "target": "fiona-mcallister", "type": "complementary"},
+                {"reason": "Peter works on sustainable supply chain optimization through AI and seeks environmental expertise, while Elena works on climate AI tools - potential collaboration on carbon footprint reduction.", "source": "peter-ng", "strength": "medium", "target": "elena-varga", "type": "cross_theme"}
+            ],
+            "nodes": [
+                {"department": "School of Arts", "id": "joseph-lindley", "label": "Dr Joseph Lindley", "role": "Senior Research Fellow", "themes": ["Creativity"]},
+                {"department": "School of Computing and Communications", "id": "amira-hassan", "label": "Dr Amira Hassan", "role": "Lecturer", "themes": ["Foundations"]},
+                {"department": "Lancaster Medical School", "id": "marcus-okonkwo", "label": "Prof Marcus Okonkwo", "role": "Professor", "themes": ["Health"]},
+                {"department": "Lancaster Environment Centre", "id": "elena-varga", "label": "Dr Elena Varga", "role": "Research Associate", "themes": ["Environment"]},
+                {"department": "School of Computing and Communications", "id": "david-chen", "label": "Dr David Chen", "role": "Senior Lecturer", "themes": ["Integrity"]},
+                {"department": "School of Arts", "id": "sarah-mitchell", "label": "Sarah Mitchell", "role": "PhD Student", "themes": ["Creativity"]},
+                {"department": "Department of Mathematics and Statistics", "id": "robert-ainsworth", "label": "Prof Robert Ainsworth", "role": "Professor", "themes": ["Foundations"]},
+                {"department": "Lancaster Medical School", "id": "priya-sharma", "label": "Dr Priya Sharma", "role": "Lecturer", "themes": ["Health", "Integrity"]},
+                {"department": "Lancaster Environment Centre", "id": "james-thornton", "label": "Dr James Thornton", "role": "Research Fellow", "themes": ["Environment", "Foundations"]},
+                {"department": "School of Psychology", "id": "lisa-brennan", "label": "Dr Lisa Brennan", "role": "Senior Lecturer", "themes": ["Creativity", "Integrity"]},
+                {"department": "School of Computing and Communications", "id": "omar-farouk", "label": "Omar Farouk", "role": "PhD Student", "themes": ["Foundations", "Health"]},
+                {"department": "Team building service", "id": "dr-james-moonkey", "label": "Dr. James Moonkey", "role": "Interdisciplinary facilitator", "themes": ["Integrity"]},
+                {"department": "Mathematics and Statistics", "id": "dr-aysha-fish", "label": "Dr Aysha Fish", "role": "Postdoc", "themes": ["Foundations"]},
+                {"department": "Lancaster Law School", "id": "catherine-wright", "label": "Prof Catherine Wright", "role": "Professor", "themes": ["Integrity"]},
+                {"department": "Lancaster University Management School", "id": "michael-oduya", "label": "Dr Michael Oduya", "role": "Lecturer", "themes": ["Integrity", "Foundations"]},
+                {"department": "Lancaster Environment Centre", "id": "hannah-clarke", "label": "Hannah Clarke", "role": "PhD Student", "themes": ["Environment"]},
+                {"department": "School of Computing and Communications", "id": "benjamin-frost", "label": "Dr Benjamin Frost", "role": "Research Associate", "themes": ["Foundations"]},
+                {"department": "Department of Linguistics and English Language", "id": "grace-adebayo", "label": "Dr Grace Adebayo", "role": "Senior Lecturer", "themes": ["Creativity", "Foundations"]},
+                {"department": "Lancaster Medical School", "id": "thomas-riley", "label": "Thomas Riley", "role": "PhD Student", "themes": ["Health"]},
+                {"department": "Department of Politics, Philosophy and Religion", "id": "rachel-wood", "label": "Dr Rachel Wood", "role": "Lecturer", "themes": ["Integrity"]},
+                {"department": "School of Computing and Communications", "id": "steven-barker", "label": "Prof Steven Barker", "role": "Professor", "themes": ["Foundations", "Integrity"]},
+                {"department": "Lancaster Environment Centre", "id": "nina-kowalski", "label": "Dr Nina Kowalski", "role": "Research Fellow", "themes": ["Environment"]},
+                {"department": "School of Computing and Communications", "id": "daniel-murphy", "label": "Daniel Murphy", "role": "PhD Student", "themes": ["Foundations"]},
+                {"department": "Lancaster Medical School", "id": "fiona-mcallister", "label": "Dr Fiona McAllister", "role": "Senior Lecturer", "themes": ["Health"]},
+                {"department": "Department of Mathematics and Statistics", "id": "alexander-petrov", "label": "Dr Alexander Petrov", "role": "Lecturer", "themes": ["Foundations"]},
+                {"department": "School of Arts", "id": "julia-henderson", "label": "Julia Henderson", "role": "PhD Student", "themes": ["Creativity"]},
+                {"department": "Lancaster Environment Centre", "id": "christopher-webb", "label": "Prof Christopher Webb", "role": "Professor", "themes": ["Environment", "Foundations"]},
+                {"department": "School of Psychology", "id": "yasmin-khan", "label": "Dr Yasmin Khan", "role": "Research Associate", "themes": ["Health", "Creativity"]},
+                {"department": "School of Computing and Communications", "id": "ian-crawford", "label": "Dr Ian Crawford", "role": "Senior Lecturer", "themes": ["Foundations"]},
+                {"department": "Department of Sociology", "id": "margaret-donnelly", "label": "Prof Margaret Donnelly", "role": "Professor", "themes": ["Integrity"]},
+                {"department": "Lancaster University Management School", "id": "peter-ng", "label": "Dr Peter Ng", "role": "Lecturer", "themes": ["Foundations", "Environment"]},
+                {"department": "Department of Mathematics and Statistics", "id": "emily-saunders", "label": "Emily Saunders", "role": "PhD Student", "themes": ["Foundations", "Health"]}
+            ]
+        };
+
+        const themeColors = {
+            'Foundations': '#3498db',
+            'Health': '#e74c3c',
+            'Environment': '#2ecc71',
+            'Creativity': '#9b59b6',
+            'Integrity': '#f39c12'
+        };
+
+        const strengthConfig = {
+            'strong': { color: '#2ecc71', width: 4 },
+            'medium': { color: '#f39c12', width: 2.5 },
+            'weak': { color: '#95a5a6', width: 1.5 }
+        };
+
+        function getNodeColor(themes) {
+            if (!themes || themes.length === 0) return '#667eea';
+            return themeColors[themes[0]] || '#667eea';
+        }
+
+        // Build vis.js nodes
+        const nodes = new vis.DataSet(
+            data.nodes.map(node => ({
+                id: node.id,
+                label: node.label,
+                title: `${node.role}\n${node.department}\nThemes: ${node.themes.join(', ')}`,
+                color: {
+                    background: getNodeColor(node.themes),
+                    border: getNodeColor(node.themes),
+                    highlight: {
+                        background: getNodeColor(node.themes),
+                        border: '#333'
+                    }
+                },
+                font: { color: '#333', size: 12 },
+                shape: 'dot',
+                size: 20
+            }))
+        );
+
+        // Build vis.js edges
+        const edges = new vis.DataSet(
+            data.edges.map((edge, i) => ({
+                id: i,
+                from: edge.source,
+                to: edge.target,
+                color: { color: strengthConfig[edge.strength]?.color || '#95a5a6' },
+                width: strengthConfig[edge.strength]?.width || 1,
+                title: edge.reason,
+                smooth: { type: 'continuous' }
+            }))
+        );
+
+        const container = document.getElementById('network');
+
+        const options = {
+            nodes: {
+                borderWidth: 2,
+                shadow: true
+            },
+            edges: {
+                shadow: true
+            },
+            physics: {
+                forceAtlas2Based: {
+                    gravitationalConstant: -50,
+                    centralGravity: 0.01,
+                    springLength: 150,
+                    springConstant: 0.08
+                },
+                solver: 'forceAtlas2Based',
+                stabilization: {
+                    iterations: 100
+                }
+            },
+            interaction: {
+                hover: true,
+                tooltipDelay: 100
+            }
+        };
+
+        const network = new vis.Network(container, { nodes, edges }, options);
+
+        console.log('Network created with', data.nodes.length, 'nodes and', data.edges.length, 'edges');
+    </script>
+</body>
+</html>

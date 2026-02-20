@@ -1,0 +1,55 @@
+{% extends "chat_base.html" %}
+
+{% block title %}Onboarding - DSAIL Rollerdex{% endblock %}
+
+{% block chat_title %}👋 Welcome to DSAIL{% endblock %}
+{% block chat_description %}Create a new profile or update your existing one.{% endblock %}
+{% block input_placeholder %}Type your message...{% endblock %}
+{% block button_text %}Send{% endblock %}
+
+{% block api_endpoint %}/api/onboarding{% endblock %}
+{% block assistant_avatar %}🤖{% endblock %}
+{% block welcome_message %}Hi there! I can help you create a new DSAIL profile or update an existing one. What would you like to do?{% endblock %}
+
+{% block modals %}
+<div class="notification hidden" id="notification">
+    <div class="notification-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+        </svg>
+    </div>
+    <div class="notification-content">
+        <h4 id="notificationTitle">Profile Saved!</h4>
+        <p id="notificationText">You can now be discovered by other members.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    const notification = document.getElementById('notification');
+    const notificationTitle = document.getElementById('notificationTitle');
+    const notificationText = document.getElementById('notificationText');
+    
+    function showNotification(wasUpdate) {
+        if (wasUpdate) {
+            notificationTitle.textContent = 'Profile Updated!';
+            notificationText.textContent = 'Your changes have been saved.';
+        } else {
+            notificationTitle.textContent = 'Profile Saved!';
+            notificationText.textContent = 'You can now be discovered by other members.';
+        }
+        notification.classList.remove('hidden');
+        setTimeout(() => {
+            notification.classList.add('hidden');
+        }, 5000);
+    }
+    
+    // Override the response handler to show notification
+    chatConfig.onResponse = function(data) {
+        if (data.profile_saved) {
+            showNotification(data.was_update || false);
+        }
+    };
+</script>
+{% endblock %}

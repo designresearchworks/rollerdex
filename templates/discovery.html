@@ -1,0 +1,19 @@
+{% extends "chat_base.html" %}
+
+{% block title %}Discovery - DSAIL Rollerdex{% endblock %}
+
+{% block chat_title %}🔍 Discover People{% endblock %}
+{% block chat_description %}Ask me to find collaborators, experts, or people with specific skills and interests.{% endblock %}
+{% block input_placeholder %}e.g. Who knows about machine learning?{% endblock %}
+{% block button_text %}Search{% endblock %}
+
+{% block api_endpoint %}/api/discovery{% endblock %}
+{% block assistant_avatar %}🔍{% endblock %}
+{% block welcome_message %}Hi! I can help you find people in the DSAIL community. You can ask me things like:
+
+- "Who works on NLP?"
+- "Who is making algorithmic art?"
+- "Who's interested in climate research?"
+- "I want to build a consortium with expertise in tiddlywinks, scrabble, and algorithmic justice - recommendations?"
+
+What are you looking for?{% endblock %}
